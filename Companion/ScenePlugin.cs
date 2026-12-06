@@ -11,7 +11,7 @@ using Random = System.Random;
 
 namespace RF4Lens.SceneCapture;
 
-[BepInPlugin("community.privateliang.rf4lens.scene","RF4 Lens · Scene Inventory","0.6.3")]
+[BepInPlugin("community.privateliang.rf4lens.scene","RF4 Lens · Scene Inventory","0.6.4")]
 [BepInDependency("community.ofcm.loader")]
 public sealed class ScenePlugin : BasePlugin
 {

@@ -41,6 +41,13 @@ internal static class Checks
             return;
         }
         // Child process test only. Never launch the client or alter persistent settings.
+        if(args.Length==2 && args[0]=="--without-lens"){
+            using var host=new OfcmHost(new OfcmHostOptions(args[1]));
+            var load=host.Load();Need(load.Issues.Count==0 && load.LoadOrder.Count==0,"empty host not empty");
+            host.NotifyGameReady();
+            Need(!host.TryExecuteChatCommand("!lens Bell",out _,out _) && Inventory.SessionGate.Token==null,"empty host exposed Lens");
+            Console.WriteLine("Standard Core control: zero mods, no Lens command and no Lens session token.");return;
+        }
         if(args.Length==2 && args[0]=="--host-only"){
             using var host=new OfcmHost(new OfcmHostOptions(args[1]));
             var load=host.Load();Need(load.Issues.Count==0 && load.LoadOrder.SequenceEqual(new[]{"community.privateliang.rf4lens"}),"host lifecycle: "+string.Join("; ",load.Issues));

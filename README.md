@@ -1,47 +1,31 @@
 # RF4 Lens
 
-在 RF4 的离线地图里按 **F8**，看场景对象挂了哪些组件；点一个组件，就能看它的类型、字段和方法。也可以从类型反查当前快照里哪些对象用到了它。工作台是独立窗口，游戏里没有遮住画面的面板。
+在自己的 RF4 离线地图里按 **F8**，可以看一个场景对象挂了哪些组件，也可以从组件跳到本机程序集里的类型声明。同一个窗口里就能回到原对象。
 
-## 玩家怎么装
+## 安装与使用
 
-**已装好 OFCM 并能进本地地图：关游戏，把 Windows x64 玩家 ZIP 解压到游戏程序所在目录，照常进地图，按 F8。** 解压时合并同名文件夹。不要在游戏目录里再套一层压缩包同名文件夹。
+已有能正常进入本地地图的 OFCM 客户端：**关游戏，把 `RF4-Lens-0.6.4-win-x64.zip` 解压到游戏程序所在目录，合并同名文件夹。照常进地图，按 F8。** 不要多套一层 ZIP 同名目录。再次按 F8 回到游戏；游戏退出时，由它打开的窗口也会退出。
 
-分发文件名为 `RF4-Lens-0.6.3-win-x64.zip`。选择这个文件，不是 GitHub 自动生成的 Source code。桌面运行时已经装在包里，不用再装 .NET、敲命令或修改配置。服务端不用装 Lens。
+当前目标是 Windows x64、RF4 4.0.25034、BepInEx 6 IL2CPP 和包含 [Guid 修复](https://github.com/OpenFisherCommunity/OFCM/pull/3)的 OFCM。没装宿主请先看[官方安装说明](https://github.com/OpenFisherCommunity/OFCM/blob/c912d223053812917f7c4a461288c8db8cd8e853/docs/INSTALL.md)。服务端无需安装 Lens。只装到已经隔离的本地客户端，Lens 不会帮你改 hosts 或切服。
 
-已核对的组合：RF4 4.0.25034、Windows x64、BepInEx 6 IL2CPP 和包含 [Guid 修复 #3](https://github.com/OpenFisherCommunity/OFCM/pull/3) 的 OFCM 宿主。还没装 OFCM 的人先看[官方安装说明](https://github.com/OpenFisherCommunity/OFCM/blob/main/docs/INSTALL.md)。只用你已经隔离并能正常启动的本地副本。Lens 不会更改启动器、hosts 或游戏的联网方式。
+分发由 **rf4-lens-mod** 的作者维护。请从作者发布页选玩家 ZIP，不要选 GitHub 自动生成的 Source code。桌面程序自带 .NET，首次打开会解开运行时。本候选版未做 Windows 程序签名或 OFCM 包签名，Windows 首次运行可能提示未知发布者。核对来源及同版 `.sha256` 后再决定是否运行，保留系统防护。校验和用来确认文件相同，不能证明发布者身份。
 
-## 怎么知道装好了
+## 采集开关和限制
 
-进本地地图，按 F8，看到「类型与成员 / 场景对象」就装好了。第一次打开需要解开自带的桌面运行时。再按 F8 回游戏。游戏退出时，由 F8 打开的窗口跟着退出；手动双击桌面程序打开的窗口可以单独翻历史。
+进入本地地图后会自动采集，**即使没按 F8**。切图也触发一次，以后默认每隔 120–300 秒再采。要暂停：**场景对象 → 采集设置 → 取消「在已隔离的本地会话自动采集」→ 保存设置**。默认每 5 秒读一次设置。关闭工作台本身不会暂停采集。
 
-如果 F8 没反应，先核对游戏目录里有没有下面三个位置。若有，查看 `BepInEx/LogOutput.log` 里的 `Lens F8 ready`。还没进私服会话不会启用 F8。若曾手动关闭 OFCM 的游戏状态读取（`EnableGameProbe`），或设置过 `RF4_LENS_OFFLINE=0`，也会保持停用。
+每批最多 20,000 个对象。每帧默认最多走 100 个遍历步骤，目标预算 3 毫秒；单次 Unity 调用不能中途停下，大地图仍可能卡顿。默认历史保留 24 小时，每对象最多 50 条，数据留在当前用户的本机。两次采样之间出现又消失的对象可能漏掉。类型页展示字段、属性和方法的声明，不展示对象此刻的字段值。[对象范围与读取边界](docs/DESIGN.md)
 
-| 游戏目录内的位置 | 用途 |
-| --- | --- |
-| `Mods/OFCM/community.privateliang.rf4lens/mod.json` | 让 OFCM 加载 Lens。 |
-| `BepInEx/plugins/RF4Lens.Scene/RF4Lens.Scene.dll` | 读取场景、响应快捷键。 |
-| `Tools/RF4Lens/RF4Lens.exe` | 显示桌面工作台。 |
+## 升级、卸载与排查
 
-从早期试用版升级时，先关游戏，移走旧目录 `Mods/OFCM/research.rf4lens/`，避免两份 Mod 同时注册。卸载只移除上表中的三个 Lens 子目录。本机快照和收藏保留。
+早期试用版用过 `research.rf4lens`：先关游戏和工作台，移走 `Mods/OFCM/research.rf4lens/`，再解压新包。普通同 ID 升级直接合并同名目录。卸载也先关闭两者，只删以下三个 **Lens 子目录**；本机收藏和快照会保留。
 
-## 数据留在哪里
+| 游戏内路径 | 用途 |
+|---|---|
+| `Mods/OFCM/community.privateliang.rf4lens/` | OFCM 清单和 managed Mod |
+| `BepInEx/plugins/RF4Lens.Scene/` | F8 与场景采集插件 |
+| `Tools/RF4Lens/` | 桌面工作台、说明和许可证 |
 
-进地图、切图时各采一次，之后默认每隔 120–300 秒再采。单批最多 20,000 个对象；标记「部分」的批次没有收全。可在「场景对象 → 采集设置」暂停或调低采集量。默认留存 24 小时，每个对象最多 50 条快照。快照和导航记录保存在本机的 `%LOCALAPPDATA%/RF4Lens`。
+若 F8 没反应，先进本地地图并点回游戏，检查 `BepInEx/LogOutput.log` 是否有 `Lens F8 ready`，以及 `Tools/RF4Lens/RF4Lens.exe` 是否在位。曾显式设置 `RF4_LENS_OFFLINE=0` 或关闭宿主游戏探针的客户端需要恢复原本的离线设置。
 
-Lens 读取层级、名称、激活状态和组件类型。类型页读的是你本机的程序集声明，不是某个对象此刻的字段值。安装包不带客户端程序集、游戏资源或类型目录。
-
-## 维护者怎么打包
-
-源码、安装包和版本说明由作者仓库维护。社区名录只需指向作者的发布页。Mod ID 为 `community.privateliang.rf4lens`，许可证见 [MIT](LICENSE)。
-
-准备 Windows x64、PowerShell 7.2+、.NET 10 SDK、官方 OFCM 源码（已验基线 `c912d22`），以及已生成 BepInEx interop 的本地离线副本。OFCM 和游戏目录都只作为输入。从本仓库运行：
-
-```powershell
-$ofcm = Read-Host '官方 OFCM 源码目录'
-$game = Read-Host '离线 RF4 客户端目录'
-./package.ps1 -OfcmRoot $ofcm -OfflineClient $game
-```
-
-产物是 `artifacts/releases/` 下的玩家 ZIP 和同名 `.sha256` 文件。脚本先把 ZIP 解到一个空目录，校验包清单，测试 OFCM 加载、私服会话、窗口唤起和退出，还会检查窗口实际加载的是包里的运行时。通过后才输出分发文件，已有的同名文件不会被覆盖。复验同一版本可传入新的 `-Destination`。本脚本只在本机打包，不会上传。
-
-日常开发可运行 `./build.ps1 -OfcmRoot $ofcm -Check`，这一项不需要游戏文件。要检查 ZIP 本身，请用上面的 `package.ps1`。
+[设计与能力声明](docs/DESIGN.md) · [验收记录与复验方法](docs/ACCEPTANCE.md) · [从标签构建和核对分发文件](docs/RELEASE.md) · [MIT 许可证](LICENSE)

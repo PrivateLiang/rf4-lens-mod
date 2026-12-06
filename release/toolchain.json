@@ -1,0 +1,7 @@
+{
+  "ofcmCommit": "c912d223053812917f7c4a461288c8db8cd8e853",
+  "runtime": "10.0.11",
+  "rid": "win-x64",
+  "powershell": "7.6.9",
+  "minimumBepInExTested": "6.0.0-be.793"
+}

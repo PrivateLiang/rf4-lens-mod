@@ -1,7 +1,7 @@
 {
   "id": "community.privateliang.rf4lens",
   "name": "RF4 Lens · 离线结构查看器",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "apiVersion": "0.8.0",
   "gameVersion": "4.0.25034",
   "scope": "player",

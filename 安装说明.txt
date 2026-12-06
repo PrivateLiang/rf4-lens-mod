@@ -1,10 +1,11 @@
-RF4 Lens · Windows x64 · RF4 4.0.25034
+RF4 Lens 0.6.4 · Windows x64 · RF4 4.0.25034
 
-已有能进入本地地图的 OFCM 离线客户端：关游戏，把整个 ZIP 解压到游戏程序所在目录，合并同名文件夹。照常进地图，按 F8 打开工作台；在工作台再按 F8 回游戏。
+已能用 OFCM 进入本地地图：关游戏，把整个玩家 ZIP 解压到游戏程序所在目录，合并同名文件夹。照常进地图，点回游戏窗口按 F8。再按 F8 回游戏；由游戏打开的工作台会随游戏退出。
 
-第一次打开需要把自带的桌面运行时解开。桌面端不需要另装 .NET，服务端不用安装 Lens。
-宿主须包含 OFCM 的 Guid 修复（c912d22）。Lens 使用原有离线启动方式，不会替你切服。
-如果没有响应，先看 BepInEx/LogOutput.log 是否有 “Lens F8 ready”，再核对 Tools/RF4Lens/RF4Lens.exe 是否直接位于游戏目录下的对应位置。
-用过旧试用版（research.rf4lens）的人，请先关闭游戏并移走旧的 Mods/OFCM/research.rf4lens，以免同时加载两份。
+桌面端自带 .NET，首次打开会解开运行时。此版未做 Windows 程序签名或 OFCM 包签名。Windows 可能提示未知发布者；从作者 rf4-lens-mod 的发布页下载并核对同版 SHA-256，保留系统防护。服务端不用安装 Lens。宿主要包含 OFCM 的 Guid 修复（c912d22），游戏沿用原有离线启动方式。
 
-卸载：关游戏和工作台，只删除 Tools/RF4Lens、Mods/OFCM/community.privateliang.rf4lens、BepInEx/plugins/RF4Lens.Scene 三个子目录。不要删它们的父目录。本机收藏和快照保留。
+进图和切图自动采集，即使没按 F8。之后默认间隔 120–300 秒，每批上限 20,000 个对象；每帧最多 100 个遍历步骤，目标预算 3 毫秒，不是帧耗时上限。暂停：在“场景对象 → 采集设置”取消“在已隔离的本地会话自动采集”，点“保存设置”。默认每 5 秒读取设置。
+
+早期试用版：先关游戏和工作台，移走 Mods/OFCM/research.rf4lens/，再解压。普通同 ID 升级可合并同名目录。
+卸载：关闭游戏和工作台，只移除 Tools/RF4Lens/、Mods/OFCM/community.privateliang.rf4lens/、BepInEx/plugins/RF4Lens.Scene/。不要删除父目录。本机收藏和快照保留。
+排查：进本地地图后，在 BepInEx/LogOutput.log 查 “Lens F8 ready”，核对 Tools/RF4Lens/RF4Lens.exe 确实在游戏目录对应的位置。

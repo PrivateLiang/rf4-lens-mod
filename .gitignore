@@ -12,3 +12,7 @@ obj/
 *.lens.json
 *.sqlite3*
 navigation.json
+*.pem
+*.pfx
+*.key
+*.log
