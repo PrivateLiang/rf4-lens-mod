@@ -1,1 +1,3 @@
 * text=auto eol=lf
+# Keep the exact distribution-sidecar bytes when storing a copy as evidence.
+docs/evidence/*.manifest.json -text

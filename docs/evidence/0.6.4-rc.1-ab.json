@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "project": "rf4-lens-mod",
+  "source": {
+    "commit": "d40b0edc22b3012109a5c04d4d205431b8ebbd0f",
+    "tag": "v0.6.4-rc.1"
+  },
+  "game": "4.0.25034",
+  "platform": "Windows x64",
+  "standardOfcm": "c912d223053812917f7c4a461288c8db8cd8e853",
+  "hostDlls": [
+    {
+      "name": "Rf4.Ofcm.Api.dll",
+      "sha256": "c5fa28292966b2ff0712ac84e2499ce536a343baab560db89cb2ad7394fd9c1e"
+    },
+    {
+      "name": "Rf4.Ofcm.Core.dll",
+      "sha256": "2e38cfd6c2bf2d28758dfce8637c35fef9dd691ab6178be67e80b928f3362ad8"
+    },
+    {
+      "name": "Rf4.Ofcm.BepInEx.dll",
+      "sha256": "98d0c572112242fc40fb859ff9c5b754b47f04dbd71bbe1b457137cb3a2dfe04"
+    }
+  ],
+  "package": {
+    "name": "RF4-Lens-0.6.4-win-x64.zip",
+    "sha256": "96a8201ddd9a4dff004bc1d43fc2b27c5b14b6d2ee68eaa03a72583a79460a47",
+    "installedFiles": 12,
+    "manifestFile": "0.6.4-rc.1.manifest.json",
+    "manifestSha256": "1bcb0dd2e6b2c49c15394b6587db2fe6d58a46d932a5d2414a6e78efcfe2bf69",
+    "independentBuilds": 2,
+    "zipChecksumAndManifestByteIdentical": true
+  },
+  "control": {
+    "loadedMods": 0,
+    "result": "player: F8 did not open Lens",
+    "anchor": "Load order (0)"
+  },
+  "installed": {
+    "loadedMods": 1,
+    "result": "player: F8 opened the standalone workbench",
+    "anchors": [
+      "[Info   :      OFCM] [community.privateliang.rf4lens] loaded 0.6.4.",
+      "[Info   :      OFCM] Load order (1): community.privateliang.rf4lens",
+      "[Info   :RF4 Lens · Scene Inventory] Lens F8 ready; desktop opens on demand.",
+      "[Info   :RF4 Lens · Scene Inventory] Lens F8: started desktop workbench",
+      "[Info   :RF4 Lens · Scene Inventory] Lens F8: activated existing workbench"
+    ],
+    "firstOpenObserved": 1,
+    "reactivationObserved": 2
+  },
+  "conditions": [
+    "Same isolated client, local server, launch settings and map.",
+    "All three standard host file hashes checked before both launches.",
+    "No separate Lens environment variable.",
+    "Player reported both keyboard observations; the B log independently records the shortcut action."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "project": "rf4-lens-mod",
+  "modId": "community.privateliang.rf4lens",
+  "version": "0.6.4",
+  "source": {
+    "commit": "d40b0edc22b3012109a5c04d4d205431b8ebbd0f",
+    "tag": "v0.6.4-rc.1"
+  },
+  "archive": {
+    "name": "RF4-Lens-0.6.4-win-x64.zip",
+    "sha256": "96a8201ddd9a4dff004bc1d43fc2b27c5b14b6d2ee68eaa03a72583a79460a47",
+    "bytes": 65116014
+  },
+  "build": {
+    "sdk": "10.0.400",
+    "runtime": "10.0.11",
+    "rid": "win-x64",
+    "powerShell": "7.6.9",
+    "ofcmCommit": "c912d223053812917f7c4a461288c8db8cd8e853",
+    "game": "4.0.25034"
+  },
+  "referenceHashes": [
+    {
+      "path": "BepInEx/core/BepInEx.Core.dll",
+      "sha256": "a81868a4adb94db733a1eb08faaef1c6e0e209495ba85239354e88b5a4794323"
+    },
+    {
+      "path": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
+      "sha256": "bd556379b6ad83f5fdc57b768776c1138bad45eef491d18f832806d5f1ffecae"
+    },
+    {
+      "path": "BepInEx/core/Il2CppInterop.Runtime.dll",
+      "sha256": "65ab051a681c2c1e52df7596ff738be401aae72cff882ff18241cf54a3ea38a4"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.CoreModule.dll",
+      "sha256": "1bd1dcf163eb06a8a89d16bef4d093cda261724d70a402c3ba79443b940e0d95"
+    },
+    {
+      "path": "BepInEx/interop/UnityEngine.InputLegacyModule.dll",
+      "sha256": "4ff8f750ea26e5b004de6fa65c2efb384c1c46223f6a254123494218497627b8"
+    },
+    {
+      "path": "BepInEx/interop/Il2Cppmscorlib.dll",
+      "sha256": "67c8c1028fc8de60b502f39f05a0515c5b67a3a6c9a0caff21ca957591a99147"
+    }
+  ],
+  "files": [
+    {
+      "path": "BepInEx/plugins/RF4Lens.Scene/LICENSE",
+      "bytes": 1078,
+      "sha256": "a1ecc7a6945bdcdd23bc7c7a4dab6c5c786aafcff51744ba5f32e708a775124c"
+    },
+    {
+      "path": "BepInEx/plugins/RF4Lens.Scene/RF4Lens.Scene.dll",
+      "bytes": 48640,
+      "sha256": "65ef22560acf9eb78a553ad386650f5a8dfe901fffef6733abf5da7568610a9e"
+    },
+    {
+      "path": "Mods/OFCM/community.privateliang.rf4lens/LICENSE",
+      "bytes": 1078,
+      "sha256": "a1ecc7a6945bdcdd23bc7c7a4dab6c5c786aafcff51744ba5f32e708a775124c"
+    },
+    {
+      "path": "Mods/OFCM/community.privateliang.rf4lens/RF4Lens.Managed.dll",
+      "bytes": 18432,
+      "sha256": "72cbc742c24b3b00c1b89fb3773e4cbfc6dc826551dc22e0e3a62cd73dc66159"
+    },
+    {
+      "path": "Mods/OFCM/community.privateliang.rf4lens/mod.json",
+      "bytes": 501,
+      "sha256": "d9b2c996170f9b16479f7ad6b917e3b481af4aaf6e9cba12a137706d7c597d1a"
+    },
+    {
+      "path": "Tools/RF4Lens/LICENSE",
+      "bytes": 1078,
+      "sha256": "a1ecc7a6945bdcdd23bc7c7a4dab6c5c786aafcff51744ba5f32e708a775124c"
+    },
+    {
+      "path": "Tools/RF4Lens/RF4Lens.exe",
+      "bytes": 64882571,
+      "sha256": "3b8b58e49a54a3b389bcefd596815ae45fca05145a9bfb0c91901fef6e7993d2"
+    },
+    {
+      "path": "Tools/RF4Lens/licenses/NETCore/LICENSE.TXT",
+      "bytes": 1139,
+      "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b"
+    },
+    {
+      "path": "Tools/RF4Lens/licenses/NETCore/THIRD-PARTY-NOTICES.TXT",
+      "bytes": 78041,
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21"
+    },
+    {
+      "path": "Tools/RF4Lens/licenses/ThirdPartyNotices.txt",
+      "bytes": 78887,
+      "sha256": "deb4427a295e1ed474b0d81c5a0d972c1b550b9a715cda939cdfa9236b1b418f"
+    },
+    {
+      "path": "Tools/RF4Lens/licenses/WindowsDesktop/LICENSE",
+      "bytes": 1137,
+      "sha256": "a89886665765362eb77e0f8e26602c924520041d1711b2eedc136434fe4d01ab"
+    },
+    {
+      "path": "Tools/RF4Lens/安装说明.txt",
+      "bytes": 1494,
+      "sha256": "d3d31ed1000e32366d7f931e172d3994268a4d5eed87f3164a600bf1e8fbd2e3"
+    }
+  ],
+  "validation": {
+    "packageChecks": "passed",
+    "manualEvidenceKey": "96a8201ddd9a4dff004bc1d43fc2b27c5b14b6d2ee68eaa03a72583a79460a47"
+  }
+}
