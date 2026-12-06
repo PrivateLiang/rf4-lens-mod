@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "minSeconds": 120,
+  "maxSeconds": 300,
+  "keepHours": 24,
+  "perObject": 50,
+  "objectsPerCapture": 20000,
+  "objectsPerFrame": 100,
+  "frameBudgetMs": 3,
+  "refreshSeconds": 5,
+  "spoolMiB": 96,
+  "batchMiB": 16,
+  "pageRows": 200,
+  "timingWindowFrames": 240
+}

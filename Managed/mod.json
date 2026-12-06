@@ -1,0 +1,22 @@
+{
+  "id": "community.privateliang.rf4lens",
+  "name": "RF4 Lens · 离线结构查看器",
+  "version": "0.6.3",
+  "apiVersion": "0.8.0",
+  "gameVersion": "4.0.25034",
+  "scope": "player",
+  "enabled": true,
+  "settings": { "offlineWorkbench": "true" },
+  "dependencies": [],
+  "loadAfter": [],
+  "client": {
+    "enabled": true,
+    "runtime": "managed",
+    "entry": "RF4Lens.Managed.dll",
+    "entryType": "RF4Lens.LensMod",
+    "capabilities": [
+      "chat.commands"
+    ],
+    "hooks": []
+  }
+}

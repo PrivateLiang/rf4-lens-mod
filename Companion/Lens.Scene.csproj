@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net6.0</TargetFramework><AssemblyName>RF4Lens.Scene</AssemblyName></PropertyGroup><ItemGroup>
+  <Reference Include="BepInEx.Core;BepInEx.Unity.IL2CPP;Il2CppInterop.Runtime" HintPath="$(BepCore)/%(Identity).dll" Private="false"/>
+  <Reference Include="UnityEngine.CoreModule;UnityEngine.InputLegacyModule;Il2Cppmscorlib" HintPath="$(UnityInterop)/%(Identity).dll" Private="false"/>
+  <Compile Include="../Shared/SessionGate.cs;../Shared/Inventory.cs;../Shared/ViewerLink.cs" />
+  <EmbeddedResource Include="../Shared/settings.json" LogicalName="RF4Lens.settings.json" />
+</ItemGroup></Project>

@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+  <OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework>
+  <UseWPF>true</UseWPF><AssemblyName>RF4Lens</AssemblyName><StartupObject>RF4Lens.Program</StartupObject>
+</PropertyGroup><ItemGroup><Compile Include="../Shared/Excerpt.cs;../Shared/Inventory.cs;../Shared/ViewerLink.cs" /><EmbeddedResource Include="../Shared/settings.json" LogicalName="RF4Lens.settings.json" /></ItemGroup></Project>

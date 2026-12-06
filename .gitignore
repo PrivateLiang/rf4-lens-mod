@@ -1,0 +1,14 @@
+out/
+artifacts/
+bin/
+obj/
+*.zip
+*.exe
+*.dll
+*.pdb
+*.dat
+*.ndjson
+*.jsonl
+*.lens.json
+*.sqlite3*
+navigation.json

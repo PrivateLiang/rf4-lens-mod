@@ -1,0 +1,10 @@
+RF4 Lens · Windows x64 · RF4 4.0.25034
+
+已有能进入本地地图的 OFCM 离线客户端：关游戏，把整个 ZIP 解压到游戏程序所在目录，合并同名文件夹。照常进地图，按 F8 打开工作台；在工作台再按 F8 回游戏。
+
+第一次打开需要把自带的桌面运行时解开。桌面端不需要另装 .NET，服务端不用安装 Lens。
+宿主须包含 OFCM 的 Guid 修复（c912d22）。Lens 使用原有离线启动方式，不会替你切服。
+如果没有响应，先看 BepInEx/LogOutput.log 是否有 “Lens F8 ready”，再核对 Tools/RF4Lens/RF4Lens.exe 是否直接位于游戏目录下的对应位置。
+用过旧试用版（research.rf4lens）的人，请先关闭游戏并移走旧的 Mods/OFCM/research.rf4lens，以免同时加载两份。
+
+卸载：关游戏和工作台，只删除 Tools/RF4Lens、Mods/OFCM/community.privateliang.rf4lens、BepInEx/plugins/RF4Lens.Scene 三个子目录。不要删它们的父目录。本机收藏和快照保留。

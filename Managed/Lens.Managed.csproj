@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>
+  <TargetFramework>net6.0</TargetFramework><AssemblyName>RF4Lens.Managed</AssemblyName>
+</PropertyGroup><ItemGroup>
+  <ProjectReference Include="$(OfcmRoot)/client/src/Rf4.Ofcm.Api/Rf4.Ofcm.Api.csproj" Private="false" />
+  <Compile Include="../Shared/Excerpt.cs;../Shared/SessionGate.cs" />
+</ItemGroup></Project>
